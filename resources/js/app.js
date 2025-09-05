@@ -7,3 +7,6 @@ import.meta.glob([
   // '../assets/json/**',
   '../assets/vendor/fonts/**'
 ]);
+
+import './bootstrap';
+import 'laravel-datatables-vite';

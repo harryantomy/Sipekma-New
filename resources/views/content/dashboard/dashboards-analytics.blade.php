@@ -1,490 +1,279 @@
 @extends('layouts/contentNavbarLayout')
 
-@section('title', 'Dashboard - Analytics')
+@section('title', 'Dashboard')
 
 @section('vendor-style')
-@vite('resources/assets/vendor/libs/apex-charts/apex-charts.scss')
+    @vite('resources/assets/vendor/libs/apex-charts/apex-charts.scss')
 @endsection
 
 @section('vendor-script')
-@vite('resources/assets/vendor/libs/apex-charts/apexcharts.js')
+    @vite('resources/assets/vendor/libs/apex-charts/apexcharts.js')
 @endsection
 
 @section('page-script')
-@vite('resources/assets/js/dashboards-analytics.js')
+    @vite('resources/assets/js/dashboards-analytics.js')
 @endsection
 
 @section('content')
-<div class="row">
-  <div class="col-xxl-8 mb-6 order-0">
-    <div class="card">
-      <div class="d-flex align-items-start row">
-        <div class="col-sm-7">
-          <div class="card-body">
-            <h5 class="card-title text-primary mb-3">Congratulations John! 🎉</h5>
-            <p class="mb-6">You have done 72% more sales today.<br>Check your new badge in your profile.</p>
+    <!-- Hero Section -->
+    <div class="row mb-6">
+        <div class="col-12">
+            <div class="card border-0 shadow-lg overflow-hidden"
+                style="background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 25%, #fef3c7 50%, #fed7aa 75%, #fce7f3 100%); min-height: 200px; position: relative;">
+                <!-- Floating Elements -->
+                <div style="position: absolute; top: 20px; right: 20px; opacity: 0.15;">
+                    <i class="bx bx-rocket" style="font-size: 8rem; color: #3b82f6;"></i>
+                </div>
+                <div style="position: absolute; bottom: 10px; left: 10px; opacity: 0.15;">
+                    <i class="bx bx-star" style="font-size: 4rem; color: #f59e0b;"></i>
+                </div>
 
-            <a href="javascript:;" class="btn btn-sm btn-outline-primary">View Badges</a>
-          </div>
+                <div class="card-body px-10 py-8 position-relative">
+                    <div class="row align-items-center">
+                        <div class="col-lg-7">
+                            <div class="text-dark">
+                                <div class="mb-10">
+                                    <span class="badge bg-primary text-white px-3 py-2 rounded-4 fw-semibold">
+                                        ✨ Dashboard Kegiatan
+                                    </span>
+                                </div>
+                                <h1 class="fw-bold mb-3 display-5 text-primary">Mulai Kegiatan Impianmu!</h1>
+                                <p class="fs-5 mb-4 text-dark pe-5 mb-4">
+                                    Transformasikan ide brilliant menjadi aksi nyata. Platform terintegrasi untuk mengelola
+                                    seluruh siklus kegiatan mahasiswa.
+                                </p>
+                                <div class="d-flex gap-3">
+                                    <a href="{{ route('usulan-kegiatan.create') }}"
+                                        class="btn btn-primary btn-lg px-4 py-3 shadow fw-semibold"
+                                        style="border-radius: 5px;">
+                                        <i class="bx bx-plus-circle me-2"></i>Buat Usulan
+                                    </a>
+                                    <button type="button" class="btn btn-outline-primary btn-lg px-4 py-3 fw-semibold"
+                                        style="border-radius: 5px;">
+                                        <i class="bx bx-play-circle me-2"></i>Tutorial
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 text-center">
+                            <div class="position-relative">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block">
+                                    <img src="{{ asset('assets/img/illustrations/man-with-laptop.png') }}" class="img-fluid"
+                                        style="max-width: 220px; filter: drop-shadow(0 10px 30px rgba(59, 130, 246, 0.3));"
+                                        alt="Ilustrasi Dashboard">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="col-sm-5 text-center text-sm-left">
-          <div class="card-body pb-0 px-0 px-md-6">
-            <img src="{{asset('assets/img/illustrations/man-with-laptop.png')}}" height="175" class="scaleX-n1-rtl" alt="View Badge User">
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
-  <div class="col-lg-4 col-md-4 order-1">
-    <div class="row">
-      <div class="col-lg-6 col-md-12 col-6 mb-6">
-        <div class="card h-100">
-          <div class="card-body">
-            <div class="card-title d-flex align-items-start justify-content-between mb-4">
-              <div class="avatar flex-shrink-0">
-                <img src="{{asset('assets/img/icons/unicons/chart-success.png')}}" alt="chart success" class="rounded">
-              </div>
-              <div class="dropdown">
-                <button class="btn p-0" type="button" id="cardOpt3" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  <i class="bx bx-dots-vertical-rounded text-muted"></i>
-                </button>
-                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt3">
-                  <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                  <a class="dropdown-item" href="javascript:void(0);">Delete</a>
+
+    <!-- Stats Row -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm"
+                style="background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); border: 1px solid #e2e8f0;">
+                <div class="card-body p-4">
+                    <div class="row text-center">
+                        <div class="col-3">
+                            <h3 class="fw-bold text-primary mb-1">152</h3>
+                            <small class="text-muted">Total Usulan</small>
+                        </div>
+                        <div class="col-3">
+
+                            <h3 class="fw-bold text-success mb-1">89</h3>
+                            <small class="text-muted">Proposal Disetujui</small>
+                        </div>
+                        <div class="col-3">
+
+                            <h3 class="fw-bold text-warning mb-1">23</h3>
+                            <small class="text-muted">Dalam Review</small>
+                        </div>
+                        <div class="col-3">
+
+                            <h3 class="fw-bold text-info mb-1">67</h3>
+                            <small class="text-muted">Kegiatan Selesai</small>
+                        </div>
+                    </div>
                 </div>
-              </div>
             </div>
-            <p class="mb-1">Profit</p>
-            <h4 class="card-title mb-3">$12,628</h4>
-            <small class="text-success fw-medium"><i class='bx bx-up-arrow-alt'></i> +72.80%</small>
-          </div>
         </div>
-      </div>
-      <div class="col-lg-6 col-md-12 col-6 mb-6">
-        <div class="card h-100">
-          <div class="card-body">
-            <div class="card-title d-flex align-items-start justify-content-between mb-4">
-              <div class="avatar flex-shrink-0">
-                <img src="{{asset('assets/img/icons/unicons/wallet-info.png')}}" alt="wallet info" class="rounded">
-              </div>
-              <div class="dropdown">
-                <button class="btn p-0" type="button" id="cardOpt6" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  <i class="bx bx-dots-vertical-rounded text-muted"></i>
-                </button>
-                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt6">
-                  <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                  <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                </div>
-              </div>
-            </div>
-            <p class="mb-1">Sales</p>
-            <h4 class="card-title mb-3">$4,679</h4>
-            <small class="text-success fw-medium"><i class='bx bx-up-arrow-alt'></i> +28.42%</small>
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
-  <!-- Total Revenue -->
-  <div class="col-12 col-xxl-8 order-2 order-md-3 order-xxl-2 mb-6">
-    <div class="card">
-      <div class="row row-bordered g-0">
-        <div class="col-lg-8">
-          <div class="card-header d-flex align-items-center justify-content-between">
-            <div class="card-title mb-0">
-              <h5 class="m-0 me-2">Total Revenue</h5>
-            </div>
-            <div class="dropdown">
-              <button class="btn p-0" type="button" id="totalRevenue" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                <i class="bx bx-dots-vertical-rounded bx-lg text-muted"></i>
-              </button>
-              <div class="dropdown-menu dropdown-menu-end" aria-labelledby="totalRevenue">
-                <a class="dropdown-item" href="javascript:void(0);">Select All</a>
-                <a class="dropdown-item" href="javascript:void(0);">Refresh</a>
-                <a class="dropdown-item" href="javascript:void(0);">Share</a>
-              </div>
-            </div>
-          </div>
-          <div id="totalRevenueChart" class="px-3"></div>
+
+    <!-- Quick Access Cards -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold text-dark mb-2 fs-3">🎯 Menu Utama</h2>
+            <p class="text-muted mb-4">Akses cepat ke semua fitur pengelolaan kegiatan</p>
         </div>
-        <div class="col-lg-4 d-flex align-items-center">
-          <div class="card-body px-xl-9">
-            <div class="text-center mb-6">
-              <div class="btn-group">
-                <button type="button" class="btn btn-outline-primary">
-                  <script>
-                  document.write(new Date().getFullYear() - 1)
-
-                  </script>
-                </button>
-                <button type="button" class="btn btn-outline-primary dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown" aria-expanded="false">
-                  <span class="visually-hidden">Toggle Dropdown</span>
-                </button>
-                <ul class="dropdown-menu">
-                  <li><a class="dropdown-item" href="javascript:void(0);">2021</a></li>
-                  <li><a class="dropdown-item" href="javascript:void(0);">2020</a></li>
-                  <li><a class="dropdown-item" href="javascript:void(0);">2019</a></li>
-                </ul>
-              </div>
-            </div>
-
-            <div id="growthChart"></div>
-            <div class="text-center fw-medium my-6">62% Company Growth</div>
-
-            <div class="d-flex gap-3 justify-content-between">
-              <div class="d-flex">
-                <div class="avatar me-2">
-                  <span class="avatar-initial rounded-2 bg-label-primary"><i class="bx bx-dollar bx-lg text-primary"></i></span>
-                </div>
-                <div class="d-flex flex-column">
-                  <small>
-                    <script>
-                    document.write(new Date().getFullYear() - 1)
-
-                    </script>
-                  </small>
-                  <h6 class="mb-0">$32.5k</h6>
-                </div>
-              </div>
-              <div class="d-flex">
-                <div class="avatar me-2">
-                  <span class="avatar-initial rounded-2 bg-label-info"><i class="bx bx-wallet bx-lg text-info"></i></span>
-                </div>
-                <div class="d-flex flex-column">
-                  <small>
-                    <script>
-                    document.write(new Date().getFullYear() - 2)
-
-                    </script>
-                  </small>
-                  <h6 class="mb-0">$41.2k</h6>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
-  </div>
-  <!--/ Total Revenue -->
-  <div class="col-12 col-md-8 col-lg-12 col-xxl-4 order-3 order-md-2">
-    <div class="row">
-      <div class="col-6 mb-6">
-        <div class="card h-100">
-          <div class="card-body">
-            <div class="card-title d-flex align-items-start justify-content-between mb-4">
-              <div class="avatar flex-shrink-0">
-                <img src="{{asset('assets/img/icons/unicons/paypal.png')}}" alt="paypal" class="rounded">
-              </div>
-              <div class="dropdown">
-                <button class="btn p-0" type="button" id="cardOpt4" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  <i class="bx bx-dots-vertical-rounded text-muted"></i>
-                </button>
-                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="cardOpt4">
-                  <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                  <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                </div>
-              </div>
-            </div>
-            <p class="mb-1">Payments</p>
-            <h4 class="card-title mb-3">$2,456</h4>
-            <small class="text-danger fw-medium"><i class='bx bx-down-arrow-alt'></i> -14.82%</small>
-          </div>
-        </div>
-      </div>
-      <div class="col-6 mb-6">
-        <div class="card h-100">
-          <div class="card-body">
-            <div class="card-title d-flex align-items-start justify-content-between mb-4">
-              <div class="avatar flex-shrink-0">
-                <img src="{{asset('assets/img/icons/unicons/cc-primary.png')}}" alt="Credit Card" class="rounded">
-              </div>
-              <div class="dropdown">
-                <button class="btn p-0" type="button" id="cardOpt1" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                  <i class="bx bx-dots-vertical-rounded text-muted"></i>
-                </button>
-                <div class="dropdown-menu" aria-labelledby="cardOpt1">
-                  <a class="dropdown-item" href="javascript:void(0);">View More</a>
-                  <a class="dropdown-item" href="javascript:void(0);">Delete</a>
-                </div>
-              </div>
-            </div>
-            <p class="mb-1">Transactions</p>
-            <h4 class="card-title mb-3">$14,857</h4>
-            <small class="text-success fw-medium"><i class='bx bx-up-arrow-alt'></i> +28.14%</small>
-          </div>
-        </div>
-      </div>
-      <div class="col-12 mb-6">
-        <div class="card">
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-center flex-sm-row flex-column gap-10">
-              <div class="d-flex flex-sm-column flex-row align-items-start justify-content-between">
-                <div class="card-title mb-6">
-                  <h5 class="text-nowrap mb-1">Profile Report</h5>
-                  <span class="badge bg-label-warning">YEAR 2022</span>
-                </div>
-                <div class="mt-sm-auto">
-                  <span class="text-success text-nowrap fw-medium"><i class='bx bx-up-arrow-alt'></i> 68.2%</span>
-                  <h4 class="mb-0">$84,686k</h4>
-                </div>
-              </div>
-              <div id="profileReportChart"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="row">
-  <!-- Order Statistics -->
-  <div class="col-md-6 col-lg-4 col-xl-4 order-0 mb-6">
-    <div class="card h-100">
-      <div class="card-header d-flex justify-content-between">
-        <div class="card-title mb-0">
-          <h5 class="mb-1 me-2">Order Statistics</h5>
-          <p class="card-subtitle">42.82k Total Sales</p>
-        </div>
-        <div class="dropdown">
-          <button class="btn text-muted p-0" type="button" id="orederStatistics" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="bx bx-dots-vertical-rounded bx-lg"></i>
-          </button>
-          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="orederStatistics">
-            <a class="dropdown-item" href="javascript:void(0);">Select All</a>
-            <a class="dropdown-item" href="javascript:void(0);">Refresh</a>
-            <a class="dropdown-item" href="javascript:void(0);">Share</a>
-          </div>
-        </div>
-      </div>
-      <div class="card-body">
-        <div class="d-flex justify-content-between align-items-center mb-6">
-          <div class="d-flex flex-column align-items-center gap-1">
-            <h3 class="mb-1">8,258</h3>
-            <small>Total Orders</small>
-          </div>
-          <div id="orderStatisticsChart"></div>
-        </div>
-        <ul class="p-0 m-0">
-          <li class="d-flex align-items-center mb-5">
-            <div class="avatar flex-shrink-0 me-3">
-              <span class="avatar-initial rounded bg-label-primary"><i class='bx bx-mobile-alt'></i></span>
-            </div>
-            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-              <div class="me-2">
-                <h6 class="mb-0">Electronic</h6>
-                <small>Mobile, Earbuds, TV</small>
-              </div>
-              <div class="user-progress">
-                <h6 class="mb-0">82.5k</h6>
-              </div>
-            </div>
-          </li>
-          <li class="d-flex align-items-center mb-5">
-            <div class="avatar flex-shrink-0 me-3">
-              <span class="avatar-initial rounded bg-label-success"><i class='bx bx-closet'></i></span>
-            </div>
-            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-              <div class="me-2">
-                <h6 class="mb-0">Fashion</h6>
-                <small>T-shirt, Jeans, Shoes</small>
-              </div>
-              <div class="user-progress">
-                <h6 class="mb-0">23.8k</h6>
-              </div>
-            </div>
-          </li>
-          <li class="d-flex align-items-center mb-5">
-            <div class="avatar flex-shrink-0 me-3">
-              <span class="avatar-initial rounded bg-label-info"><i class='bx bx-home-alt'></i></span>
-            </div>
-            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-              <div class="me-2">
-                <h6 class="mb-0">Decor</h6>
-                <small>Fine Art, Dining</small>
-              </div>
-              <div class="user-progress">
-                <h6 class="mb-0">849k</h6>
-              </div>
-            </div>
-          </li>
-          <li class="d-flex align-items-center">
-            <div class="avatar flex-shrink-0 me-3">
-              <span class="avatar-initial rounded bg-label-secondary"><i class='bx bx-football'></i></span>
-            </div>
-            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-              <div class="me-2">
-                <h6 class="mb-0">Sports</h6>
-                <small>Football, Cricket Kit</small>
-              </div>
-              <div class="user-progress">
-                <h6 class="mb-0">99</h6>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <!--/ Order Statistics -->
 
-  <!-- Expense Overview -->
-  <div class="col-md-6 col-lg-4 order-1 mb-6">
-    <div class="card h-100">
-      <div class="card-header nav-align-top">
-        <ul class="nav nav-pills" role="tablist">
-          <li class="nav-item">
-            <button type="button" class="nav-link active" role="tab" data-bs-toggle="tab" data-bs-target="#navs-tabs-line-card-income" aria-controls="navs-tabs-line-card-income" aria-selected="true">Income</button>
-          </li>
-          <li class="nav-item">
-            <button type="button" class="nav-link" role="tab">Expenses</button>
-          </li>
-          <li class="nav-item">
-            <button type="button" class="nav-link" role="tab">Profit</button>
-          </li>
-        </ul>
-      </div>
-      <div class="card-body">
-        <div class="tab-content p-0">
-          <div class="tab-pane fade show active" id="navs-tabs-line-card-income" role="tabpanel">
-            <div class="d-flex mb-6">
-              <div class="avatar flex-shrink-0 me-3">
-                <img src="{{asset('assets/img/icons/unicons/wallet.png')}}" alt="User">
-              </div>
-              <div>
-                <p class="mb-0">Total Balance</p>
-                <div class="d-flex align-items-center">
-                  <h6 class="mb-0 me-1">$459.10</h6>
-                  <small class="text-success fw-medium">
-                    <i class='bx bx-chevron-up bx-lg'></i>
-                    42.9%
-                  </small>
+    <div class="row g-4 mb-6">
+        <!-- Card 1 - Usulan Kegiatan -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card h-100 border-0 shadow-hover position-relative overflow-hidden"
+                style="transition: all 0.4s ease;">
+                <!-- Background Pattern -->
+                <div style="position: absolute; top: -20px; right: -20px; opacity: 0.15;">
+                    <i class="bx bx-bulb" style="font-size: 6rem; color: rgba(255,255,255,0.5);"></i>
                 </div>
-              </div>
-            </div>
-            <div id="incomeChart"></div>
-            <div class="d-flex align-items-center justify-content-center mt-6 gap-3">
-              <div class="flex-shrink-0">
-                <div id="expensesOfWeek"></div>
-              </div>
-              <div>
-                <h6 class="mb-0">Income this week</h6>
-                <small>$39k less than last week</small>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <!--/ Expense Overview -->
 
-  <!-- Transactions -->
-  <div class="col-md-6 col-lg-4 order-2 mb-6">
-    <div class="card h-100">
-      <div class="card-header d-flex align-items-center justify-content-between">
-        <h5 class="card-title m-0 me-2">Transactions</h5>
-        <div class="dropdown">
-          <button class="btn text-muted p-0" type="button" id="transactionID" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="bx bx-dots-vertical-rounded bx-lg"></i>
-          </button>
-          <div class="dropdown-menu dropdown-menu-end" aria-labelledby="transactionID">
-            <a class="dropdown-item" href="javascript:void(0);">Last 28 Days</a>
-            <a class="dropdown-item" href="javascript:void(0);">Last Month</a>
-            <a class="dropdown-item" href="javascript:void(0);">Last Year</a>
-          </div>
+                <div class="card-body text-center p-4 position-relative"
+                    style="background: linear-gradient(135deg, #f3541d 0%, #ff7849 100%);">
+                    <div class="mb-3">
+                        <div class="bg-white bg-opacity-25 rounded-circle mx-auto d-flex align-items-center justify-content-center shadow-sm"
+                            style="width: 80px; height: 80px;">
+                            <i class="bx bx-bulb text-primary"
+                                style="font-size: 2.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.2);"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold text-white mb-2">Usulan Kegiatan</h5>
+                    <p class="text-white opacity-85 small mb-3">Sampaikan ide kreatif untuk kegiatan baru</p>
+                    <div class="text-white opacity-75 small">
+                        <i class="bx bx-time-five me-1"></i>5 menit setup
+                    </div>
+                    <a href="{{ route('usulan-kegiatan.create') }}" class="stretched-link"></a>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="card-body pt-4">
-        <ul class="p-0 m-0">
-          <li class="d-flex align-items-center mb-6">
-            <div class="avatar flex-shrink-0 me-3">
-              <img src="{{asset('assets/img/icons/unicons/paypal.png')}}" alt="User" class="rounded">
+
+        <!-- Card 2 - Proposal Kegiatan -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card h-100 border-0 shadow-hover position-relative overflow-hidden"
+                style="transition: all 0.4s ease;">
+                <!-- Background Pattern -->
+                <div style="position: absolute; top: -20px; right: -20px; opacity: 0.15;">
+                    <i class="bx bx-file-blank" style="font-size: 6rem; color: rgba(255,255,255,0.5);"></i>
+                </div>
+
+                <div class="card-body text-center p-4 position-relative"
+                    style="background: linear-gradient(135deg, #f3541d 0%, #ff7849 100%);">
+                    <div class="mb-3">
+                        <div class="bg-white bg-opacity-25 rounded-circle mx-auto d-flex align-items-center justify-content-center shadow-sm"
+                            style="width: 80px; height: 80px;">
+                            <i class="bx bx-file-blank text-primary"
+                                style="font-size: 2.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.2);"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold text-white mb-2">Proposal Kegiatan</h5>
+                    <p class="text-white opacity-85 small mb-3">Buat proposal detail dan profesional</p>
+                    <div class="text-white opacity-75 small">
+                        <i class="bx bx-check-circle me-1"></i>Template tersedia
+                    </div>
+                    <a href="/kegiatan/proposal" class="stretched-link"></a>
+                </div>
             </div>
-            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-              <div class="me-2">
-                <small class="d-block">Paypal</small>
-                <h6 class="fw-normal mb-0">Send money</h6>
-              </div>
-              <div class="user-progress d-flex align-items-center gap-2">
-                <h6 class="fw-normal mb-0">+82.6</h6> <span class="text-muted">USD</span>
-              </div>
+        </div>
+
+        <!-- Card 3 - Pendanaan Kegiatan -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card h-100 border-0 shadow-hover position-relative overflow-hidden"
+                style="transition: all 0.4s ease;">
+                <!-- Background Pattern -->
+                <div style="position: absolute; top: -20px; right: -20px; opacity: 0.15;">
+                    <i class="bx bx-money" style="font-size: 6rem; color: rgba(255,255,255,0.5);"></i>
+                </div>
+
+                <div class="card-body text-center p-4 position-relative"
+                    style="background: linear-gradient(135deg, #f3541d 0%, #ff7849 100%);">
+                    <div class="mb-3">
+                        <div class="bg-white bg-opacity-25 rounded-circle mx-auto d-flex align-items-center justify-content-center shadow-sm"
+                            style="width: 80px; height: 80px;">
+                            <i class="bx bx-money text-primary"
+                                style="font-size: 2.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.2);"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold text-white mb-2">Pendanaan Kegiatan</h5>
+                    <p class="text-white opacity-85 small mb-3">Kelola anggaran dan dana kegiatan</p>
+                    <div class="text-white opacity-75 small">
+                        <i class="bx bx-calculator me-1"></i>Auto calculate
+                    </div>
+                    <a href="/kegiatan/pendanaan" class="stretched-link"></a>
+                </div>
             </div>
-          </li>
-          <li class="d-flex align-items-center mb-6">
-            <div class="avatar flex-shrink-0 me-3">
-              <img src="{{asset('assets/img/icons/unicons/wallet.png')}}" alt="User" class="rounded">
+        </div>
+
+        <!-- Card 4 - Laporan Kegiatan -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card h-100 border-0 shadow-hover position-relative overflow-hidden"
+                style="transition: all 0.4s ease;">
+                <!-- Background Pattern -->
+                <div style="position: absolute; top: -20px; right: -20px; opacity: 0.15;">
+                    <i class="bx bx-bar-chart-alt-2" style="font-size: 6rem; color: rgba(255,255,255,0.5);"></i>
+                </div>
+
+                <div class="card-body text-center p-4 position-relative"
+                    style="background: linear-gradient(135deg, #f3541d 0%, #ff7849 100%);">
+                    <div class="mb-3">
+                        <div class="bg-white bg-opacity-25 rounded-circle mx-auto d-flex align-items-center justify-content-center shadow-sm"
+                            style="width: 80px; height: 80px;">
+                            <i class="bx bx-bar-chart-alt-2 text-primary"
+                                style="font-size: 2.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.2);"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold text-white mb-2">Laporan Kegiatan</h5>
+                    <p class="text-white opacity-85 small mb-3">Generate laporan comprehensive</p>
+                    <div class="text-white opacity-75 small">
+                        <i class="bx bx-download me-1"></i>Export PDF/Excel
+                    </div>
+                    <a href="/kegiatan/laporan" class="stretched-link"></a>
+                </div>
             </div>
-            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-              <div class="me-2">
-                <small class="d-block">Wallet</small>
-                <h6 class="fw-normal mb-0">Mac'D</h6>
-              </div>
-              <div class="user-progress d-flex align-items-center gap-2">
-                <h6 class="fw-normal mb-0">+270.69</h6> <span class="text-muted">USD</span>
-              </div>
-            </div>
-          </li>
-          <li class="d-flex align-items-center mb-6">
-            <div class="avatar flex-shrink-0 me-3">
-              <img src="{{asset('assets/img/icons/unicons/chart.png')}}" alt="User" class="rounded">
-            </div>
-            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-              <div class="me-2">
-                <small class="d-block">Transfer</small>
-                <h6 class="fw-normal mb-0">Refund</h6>
-              </div>
-              <div class="user-progress d-flex align-items-center gap-2">
-                <h6 class="fw-normal mb-0">+637.91</h6> <span class="text-muted">USD</span>
-              </div>
-            </div>
-          </li>
-          <li class="d-flex align-items-center mb-6">
-            <div class="avatar flex-shrink-0 me-3">
-              <img src="{{asset('assets/img/icons/unicons/cc-primary.png')}}" alt="User" class="rounded">
-            </div>
-            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-              <div class="me-2">
-                <small class="d-block">Credit Card</small>
-                <h6 class="fw-normal mb-0">Ordered Food</h6>
-              </div>
-              <div class="user-progress d-flex align-items-center gap-2">
-                <h6 class="fw-normal mb-0">-838.71</h6> <span class="text-muted">USD</span>
-              </div>
-            </div>
-          </li>
-          <li class="d-flex align-items-center mb-6">
-            <div class="avatar flex-shrink-0 me-3">
-              <img src="{{asset('assets/img/icons/unicons/wallet.png')}}" alt="User" class="rounded">
-            </div>
-            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-              <div class="me-2">
-                <small class="d-block">Wallet</small>
-                <h6 class="fw-normal mb-0">Starbucks</h6>
-              </div>
-              <div class="user-progress d-flex align-items-center gap-2">
-                <h6 class="fw-normal mb-0">+203.33</h6> <span class="text-muted">USD</span>
-              </div>
-            </div>
-          </li>
-          <li class="d-flex align-items-center">
-            <div class="avatar flex-shrink-0 me-3">
-              <img src="{{asset('assets/img/icons/unicons/cc-warning.png')}}" alt="User" class="rounded">
-            </div>
-            <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
-              <div class="me-2">
-                <small class="d-block">Mastercard</small>
-                <h6 class="fw-normal mb-0">Ordered Food</h6>
-              </div>
-              <div class="user-progress d-flex align-items-center gap-2">
-                <h6 class="fw-normal mb-0">-92.45</h6> <span class="text-muted">USD</span>
-              </div>
-            </div>
-          </li>
-        </ul>
-      </div>
+        </div>
     </div>
-  </div>
-  <!--/ Transactions -->
-</div>
+
+    <!-- Custom CSS for enhanced effects -->
+    <style>
+        .shadow-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .shadow-hover {
+            cursor: pointer;
+        }
+
+        .shadow-hover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .shadow-hover:hover::before {
+            opacity: 1;
+        }
+
+        .text-white-75 {
+            color: rgba(255, 255, 255, 0.85) !important;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .card-body img {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .badge {
+            backdrop-filter: blur(10px);
+        }
+    </style>
+
 @endsection
