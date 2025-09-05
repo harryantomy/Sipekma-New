@@ -1,13 +1,73 @@
-<p align="center"></p>
+# Sipekma - Sistem Informasi Usulan Kegiatan
 
-<p align="center">
-   <a href="https://themeselection.com/item/sneat-free-bootstrap-html-laravel-admin-template/" target="_blank">
-      <img src="https://cdn.themeselection.com/ts-assets/sneat/logo/logo.png" alt="sneat-logo" width="60px" height="auto">
-   </a>
-</p>
+Laravel 11 application with Sneat Bootstrap admin template for activity proposal management.
 
-<h1 align="center">
-   <a href="https://themeselection.com/item/sneat-free-bootstrap-html-laravel-admin-template/" target="_blank" align="center">
+## Features
+
+- 🎯 Complete CRUD for Usulan Kegiatan (Activity Proposals)
+- 👥 User Management with DataTables
+- 🎨 Sneat Bootstrap Admin Template
+- 🔔 Toast Notification System
+- 📱 Responsive Design with Bootstrap 5
+- 🎨 Custom SCSS Styling
+- 🗃️ Database Migrations and Seeders
+
+## Technology Stack
+
+- **Framework**: Laravel 11
+- **Frontend**: Bootstrap 5, SCSS
+- **Template**: Sneat Bootstrap Admin
+- **Database**: MySQL
+- **UI Components**: DataTables, Toast Notifications
+
+## Installation
+
+1. Clone the repository:
+```bash
+git clone https://github.com/harryantomy/Sipekma-New.git
+cd Sipekma-New
+```
+
+2. Install dependencies:
+```bash
+composer install
+npm install
+```
+
+3. Environment setup:
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+4. Database setup:
+```bash
+php artisan migrate
+php artisan db:seed
+```
+
+5. Build assets:
+```bash
+npm run build
+```
+
+6. Start development server:
+```bash
+php artisan serve
+```
+
+## Database Schema
+
+### Usulan Kegiatan Table
+- `nama_kegiatan`: Activity name
+- `deskripsi_kegiatan`: Activity description  
+- `jenis_kegiatan`: Activity type (internal/eksternal)
+- `tempat_kegiatan`: Activity location
+- `tanggal_mulai`: Start date
+- `tanggal_akhir`: End date
+- `jenis_pendanaan`: Funding type (mandiri/sponsor/hibah)
+- `status_kegiatan`: Status (diajukan/disetujui/ditolak/selesai)
+- `user_id`: Creator reference
       Sneat - Free Bootstrap 5 HTML Laravel Admin Template
    </a>
 </h1>
